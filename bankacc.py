@@ -19,11 +19,12 @@ class Bank():
             print(f"the update is {self.balance}")
         else:
             print("enter valid amt")
-b1=Bank(name, age, accnum, balance)
+
 name= input("enter the name ")
 age= int(input("enter the age "))
 accnum= int(input("enter the acnum "))
 balance= int(input("enter the balance "))
+b1=Bank(name, age, accnum, balance)
 b1.show_details()
 while True:
     print("----------------bank-----------")
