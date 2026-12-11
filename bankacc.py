@@ -1,43 +1,48 @@
 class Bank():
-    def __init__(self, name, age, accnum, balance):
-        self.name=name
-        self.age= age
+    def __init__(self, name, accnum, balance):
+        self.name= name
         self.accnum= accnum
-        self.balance=balance
+        self.balance= balance
     def show_details(self):
-        print(f"The costumer name is {self.name}")
-        print(f"The costumer age is {self.age}")
-        print(f"The costumer accnum is {self.accnum}")
+        print(f"The name of customer is {self.name}")
+        print(f"The account number {self.accnum}")
+        print(f"The balance is {self.balance}")
     def deposit(self):
-        depo=int(input("enter the deposit to be added "))
-        self.balance=depo+self.balance
-        print(f"the update is {self.balance}")
+        money=int(input("enter the amount to be deposit "))
+        self.balance= money+self.balance
+        print(f"The balance is {self.balance}")
     def withdraw(self):
-        withd=int(input("enter the deposit to be added "))
-        if withd<= balance:
-            self.balance=withd+self.balance
-            print(f"the update is {self.balance}")
+        money= int(input("enter amount to withdraw "))
+        if self.balance>=money:
+            self.balance=self.balance-money
+            print(f"The balance is {self.balance}")
         else:
-            print("enter valid amt")
-
-name= input("enter the name ")
-age= int(input("enter the age "))
-accnum= int(input("enter the acnum "))
-balance= int(input("enter the balance "))
-b1=Bank(name, age, accnum, balance)
+            print("enter correct amt")
+    def loan(self):
+        if self.balance> 1000:
+            print("You can apply for loan")
+        else:
+            print("the balance is not enough for loan")
+name=input("Enter the name ")
+accnum = int(input("Enter account number "))
+balance= int(input("Enter balance "))
+b1=Bank(name, accnum, balance)
 b1.show_details()
 while True:
-    print("----------------bank-----------")
-    print("1. press for deposit")
-    print("2. enter for withdrawel")
-    print("3. exit")
+    print("_________bank__________")
+    print("1. To deposit")
+    print("2. To withdraw")
+    print("3. To loan")
+    print("4. Exit")
 
-    choice= int(input("enter choice"))
+    choice= int(input("enter the choice"))
     if choice==1:
         b1.deposit()
     elif choice==2:
-        b1.withdraw
+        b1.withdraw()
     elif choice==3:
+        b1.loan()
+    elif choice==4:
         break
     else:
-        print("enter correct choice")
+        print("enter correct")
